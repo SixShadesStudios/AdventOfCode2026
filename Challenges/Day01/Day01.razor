@@ -33,7 +33,28 @@
 
     private int Challenge1Solution(string input)
     {
-        return 0;
+        // List<int> challengeInput = input.Split(Environment.NewLine).Select(x => Convert.ToInt32(x)).Order().ToList();
+        List<string> challengeInput = input.Trim().Split("\n").Order().ToList();
+
+        // Dictionary<int, int> idCounts = challengeInput.Aggregate((x, y) => )
+        Dictionary<string, int> idCounts = [];
+
+        string previousId = string.Empty;
+        foreach (string id in challengeInput)
+        {
+            if (id != previousId)
+            {
+                previousId = id;
+                idCounts.Add(id, 0);
+            }
+            idCounts[id]++;
+        }
+
+        int[] top3Ids = idCounts.OrderByDescending(kvp => kvp.Value).Take(3).Select(x => Convert.ToInt32(x.Key)).ToArray();
+
+        int top3Product = top3Ids.Aggregate(1, (x, y) => x * y);
+
+        return top3Product;
     }
 
     private void SolveChallenge1()
@@ -54,7 +75,27 @@
     // Challenge 2
     private int Challenge2Solution(string input)
     {
-        return 0;
+        List<string> challengeInput = input.Trim().Split("\n").Order().ToList();
+
+        // Dictionary<int, int> idCounts = challengeInput.Aggregate((x, y) => )
+        Dictionary<string, int> idCounts = [];
+
+        string previousId = string.Empty;
+        foreach (string id in challengeInput)
+        {
+            if (id != previousId)
+            {
+                previousId = id;
+                idCounts.Add(id, 0);
+            }
+            idCounts[id]++;
+        }
+
+        int[] bottom3Ids = idCounts.OrderBy(kvp => kvp.Value).Take(3).Select(x => Convert.ToInt32(x.Key)).ToArray();
+
+        int bottom3Product = bottom3Ids.Aggregate(1, (x, y) => x * y);
+
+        return bottom3Product;
     }
 
     private void SolveChallenge2()
