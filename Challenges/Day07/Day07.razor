@@ -2,7 +2,7 @@
 @page "/Day7"
 @inject DataFetcher dataFetcher
 
-<PageTitle>AoC 2025 - Day @dayNumber</PageTitle>
+<PageTitle>AoC 2026 - Day @dayNumber</PageTitle>
 
 <ChallengeContainer DayNumber=@dayNumber 
                     @bind-ChallengeInput=@inputData
@@ -18,12 +18,12 @@
     string inputData = string.Empty;
     string testData = string.Empty;
     private int? challenge1Result = null;
-    private long? challenge2Result = null;
+    private int? challenge2Result = null;
 
     private async Task LoadData()
     {
         inputData = await dataFetcher.FetchDataAsync(dayNumber);
-        testData = TestData.Day7;
+        testData = TestData.Day1;
     }
 
     protected override async Task OnInitializedAsync()
@@ -33,57 +33,7 @@
 
     private int Challenge1Solution(string input)
     {
-        int accumulator = 0;
-
-        // Parse string into an array of strings, each string is a line of the input
-        string[] parsedInputData = inputData.Split("\n", StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-
-        // Parse lines into a 2D character array
-        if (parsedInputData.Length == 0)
-        {
-            throw new FileNotFoundException("No data was provided");
-        }
-
-        int rows = parsedInputData.Length;
-        int cols = parsedInputData[0].Length;
-
-        char[,] splitterMap = new char[rows, cols];
-
-        // Copy the first row into the splitterMap
-        for (int c = 0; c < cols; c++)
-        {
-            splitterMap[0, c] = parsedInputData[0][c];
-        }
-
-        for (int r = 1; r < rows; r++)
-        {
-            for (int c = 0; c < cols; c++)
-            {
-                char precedingChar = splitterMap[r - 1, c];
-                char currentChar = parsedInputData[r][c];
-
-                if ((precedingChar == 'S' || precedingChar == '|') && currentChar == '.')
-                {
-                    splitterMap[r, c] = '|';
-                }
-                else if (precedingChar == '|' && currentChar == '^')
-                {
-                    splitterMap[r, c - 1] = '|';
-                    splitterMap[r, c] = currentChar;
-                    splitterMap[r, c + 1] = '|';
-                    c++;
-                    accumulator++;
-                }
-                else
-                {
-                    splitterMap[r, c] = currentChar;
-                }
-            }
-        }
-
-        WriteMapToConsole(splitterMap);
-
-        return accumulator;
+        return 0;
     }
 
     private void SolveChallenge1()
@@ -102,93 +52,9 @@
     }
 
     // Challenge 2
-    private long Challenge2Solution(string input)
+    private int Challenge2Solution(string input)
     {
-        long accumulator = 0;
-
-        // Parse string into an array of strings, each string is a line of the input
-        string[] parsedInputData = inputData.Split("\n", StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-
-        // Parse lines into a 2D character array
-        if (parsedInputData.Length == 0)
-        {
-            throw new FileNotFoundException("No data was provided");
-        }
-
-        int rows = parsedInputData.Length;
-        int cols = parsedInputData[0].Length;
-
-        char[,] splitterMap = new char[rows, cols];
-
-        // Copy the first row into the splitterMap
-        for (int c = 0; c < cols; c++)
-        {
-            splitterMap[0, c] = parsedInputData[0][c];
-        }
-
-        for (int r = 1; r < rows; r++)
-        {
-            for (int c = 0; c < cols; c++)
-            {
-                char precedingChar = splitterMap[r - 1, c];
-                char currentChar = parsedInputData[r][c];
-
-                if ((precedingChar == 'S' || precedingChar == '|') && currentChar == '.')
-                {
-                    splitterMap[r, c] = '|';
-                }
-                else if (precedingChar == '|' && currentChar == '^')
-                {
-                    splitterMap[r, c - 1] = '|';
-                    splitterMap[r, c] = currentChar;
-                    splitterMap[r, c + 1] = '|';
-                    c++;
-                }
-                else
-                {
-                    splitterMap[r, c] = currentChar;
-                }
-            }
-        }
-
-        long[,] pathsMap = new long[rows, cols];
-
-        for (int r = 1; r < rows; r++)
-        {
-            for (int c = 0; c < cols; c++)
-            {
-                if (parsedInputData[r - 1][c] == 'S')
-                {
-                    pathsMap[r, c] = 1;
-                }
-
-                if (parsedInputData[r][c] == '^')
-                {
-                    continue;
-                }
-
-                if (c - 1 >= 0 && splitterMap[r, c - 1] == '^')
-                {
-                    pathsMap[r, c] += pathsMap[r - 1, c - 1];
-                }
-
-                if (c + 1 < cols && splitterMap[r, c + 1] == '^')
-                {
-                    pathsMap[r, c] += pathsMap[r - 1, c + 1];
-                }
-
-                pathsMap[r, c] += pathsMap[r - 1, c];
-            }
-        }
-
-        // WriteMapToConsole(pathsMap);
-
-        for (int c = 0; c < cols; c++)
-        {
-            accumulator += pathsMap[rows - 1, c];
-        }
-
-        return accumulator;
+        return 0;
     }
 
     private void SolveChallenge2()
@@ -203,44 +69,6 @@
             {
                 Console.WriteLine(ex.Message);
             }
-        }
-    }
-
-    private void WriteMapToConsole(char[,] map)
-    {
-        for (int r = 0; r < map.GetLength(0); r++)
-        {
-            for (int c = 0; c < map.GetLength(1); c++)
-            {
-                Console.Write(map[r, c]);
-            }
-            Console.WriteLine();
-        }
-    }
-
-    private void WriteMapToConsole(long[,] map)
-    {
-        // Find the max value in the long array
-        long largestNumber = 0;
-        for (int r = 0; r < map.GetLength(0); r++)
-        {
-            for (int c = 0; c < map.GetLength(1); c++)
-            {
-                if (map[r, c] > largestNumber)
-                {
-                    largestNumber = map[r, c];
-                }
-            }
-        }
-        int numberOfDigitsToPad = largestNumber.ToString().Length;
-
-        for (int r = 0; r < map.GetLength(0); r++)
-        {
-            for (int c = 0; c < map.GetLength(1); c++)
-            {
-                Console.Write(map[r, c].ToString().PadLeft(numberOfDigitsToPad + 1) + "");
-            }
-            Console.WriteLine();
         }
     }
 }

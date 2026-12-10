@@ -55,3 +55,8 @@ nunit-*.xml
 
 # VisualStudio
 .vs/
+
+# Simple Tab Saver VS extension saved tab layouts directory
+.vs/.tablayouts/
+.vs/.tablayouts/.backups/
+.vs/.tablayouts/.personal/

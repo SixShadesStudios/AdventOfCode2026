@@ -1,4 +1,4 @@
-﻿namespace AdventOfCode2025.Utilities;
+﻿namespace AdventOfCode2026.Utilities;
 
 public class DataFetcher(IConfiguration configuration)
 {

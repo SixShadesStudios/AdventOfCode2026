@@ -1,2 +1,2 @@
-﻿global using AdventOfCode2025.Components;
-global using AdventOfCode2025.Utilities;
+﻿global using AdventOfCode2026.Components;
+global using AdventOfCode2026.Utilities;
